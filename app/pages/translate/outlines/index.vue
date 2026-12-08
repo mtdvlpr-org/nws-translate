@@ -77,11 +77,11 @@ const importOutlines = async () => {
       },
     );
 
-    const outlines =
-      jsonStore.outlines.translations?.map((outline) => ({
+    const outlines: Outline[] =
+      jsonStore.outlines.translations?.map((outline): Outline => ({
         ...outline,
         ...(parsedOutlines.find((o) => o.number === outline.number) ?? {}),
-      })) ?? [];
+      } as Outline)) ?? [];
 
     jsonStore.setTranslations({ outlines }, "outlines");
   } catch {
