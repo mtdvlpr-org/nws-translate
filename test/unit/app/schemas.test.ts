@@ -29,8 +29,6 @@ import {
 import { songMock, songsMock } from "./../../mocks/song";
 import { tipMock, tipsMock } from "./../../mocks/tip";
 import {
-  NWPProgramUIFileMock,
-  NWPTranslationFileMock,
   NWSProgramUIFileMock,
   NWSTranslationFileMock,
 } from "./../../mocks/ui";

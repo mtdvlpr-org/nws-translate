@@ -66,13 +66,29 @@ export type Literature = z.infer<typeof literatureSchema>;
  */
 export type LiteratureItem = z.infer<typeof literatureItemSchema>;
 
-export const outlineSchema = z.strictObject({
-  number: z.number().int().positive(),
-  title: z.string().optional(),
-  updated: z.string(),
-  // eslint-disable-next-line perfectionist/sort-objects
-  notes: z.string().optional(),
-});
+export const outlineSchema = z.xor(
+  [
+    // Regular outline
+    z.strictObject({
+      number: z.number().int().positive(),
+      title: z.string().optional(),
+      updated: z.string().optional(),
+      // eslint-disable-next-line perfectionist/sort-objects
+      notes: z.string().optional(),
+      // eslint-disable-next-line perfectionist/sort-objects
+      date: z.never().optional(),
+    }), 
+    // Special talk outline
+    z.strictObject({
+      number: z.never().optional(),
+      title: z.string().optional(),
+      updated: z.never().optional(),
+      // eslint-disable-next-line perfectionist/sort-objects
+      notes: z.never().optional(),
+      // eslint-disable-next-line perfectionist/sort-objects
+      date: z.string(),
+    })
+  ]);
 
 export const outlinesSchema = z.array(outlineSchema);
 
@@ -103,6 +119,10 @@ export type Outline = z.infer<typeof outlineSchema>;
  *       "title": "Outline 2",
  *       "updated": "mm/yy",
  *       "notes": "Update Note (yyyy-mm-dd): Some note."
+ *     },
+ *     {
+ *       "title": "Special talk",
+ *       "date": "yyyy-mm",
  *     }
  *   ]
  * }

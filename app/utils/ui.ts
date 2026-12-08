@@ -44,11 +44,11 @@ export const isNWPProgramUIFile = (file: ProgramUIFile): boolean => {
   return Object.keys(file).some((key) => key === NWP_KEY);
 };
 
-const isNWPTranslationLine = (
-  line: TranslationLine,
-): line is NWPTranslationLine => {
-  return line.startsWith('"');
-};
+// const isNWPTranslationLine = (
+//   line: TranslationLine,
+// ): line is NWPTranslationLine => {
+//   return line.startsWith('"');
+// };
 
 // const normalizeTranslationLine = (
 //   line: TranslationLine,
@@ -66,8 +66,7 @@ export const parseTranslationFile = (text: TranslationFile): ProgramUIFile => {
   const record: ProgramUIFile = Object.create(null);
   const length = text.length;
   let pos = 0;
-  let keyStart = 0;
-  let currentKey: string | null = null;
+  let currentKey: null | string = null;
   let valueStart = 0;
   let valueEnd = 0;
 

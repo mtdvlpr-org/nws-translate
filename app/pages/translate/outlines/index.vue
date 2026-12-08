@@ -37,7 +37,7 @@
           <UPageGrid>
             <OutlineForm
               v-for="outline in jsonStore.missingOutlines"
-              :key="outline.number"
+              :key="outline.number || outline.date"
               :outline="outline"
             />
           </UPageGrid>
@@ -45,8 +45,8 @@
         <UPageGrid>
           <OutlineForm
             v-for="outline in jsonStore.originals.outlines"
-            :id="`outline-${outline.number}`"
-            :key="outline.number"
+            :id="`outline-${outline.number || outline.date}`"
+            :key="outline.number || outline.date"
             :outline="outline"
           />
         </UPageGrid>

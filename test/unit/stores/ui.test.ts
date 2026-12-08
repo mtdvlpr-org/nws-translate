@@ -5,7 +5,6 @@ import { useUIStore } from "../../../app/stores/ui";
 import { loadUiFixture } from "../../fixtures/loaders";
 import {
   NWPProgramUIFileMock,
-  NWPTranslationFileMock,
   NWSProgramUIFileMock,
   NWSTranslationFileMock,
 } from "../../mocks/ui";
