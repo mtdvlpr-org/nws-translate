@@ -18,8 +18,14 @@ export const outlineWithNotesMock: Outline = {
   updated: "mm/yy",
 };
 
+export const specialOutlineMock: Outline = {
+  date: "yyyy-mm",
+  title: "Title",
+};
+
 export const outlinesMock: Outlines = [
   emptyOutlineMock,
   outlineMock,
   outlineWithNotesMock,
+  specialOutlineMock
 ];

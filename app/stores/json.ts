@@ -169,10 +169,16 @@ export const useJsonStore = defineStore("json", {
             !!o.title &&
             !state.outlines.translations?.some(
               (t) =>
+                !!t.number &&
                 t.number === o.number &&
                 !!t.title &&
                 !!t.updated &&
                 (!o.notes || !!t.notes),
+            ) && !state.outlines.translations?.some(
+              (t) =>
+                !!t.date &&
+                t.date === o.date &&
+                !!t.title,
             ),
         ) ?? []
       );

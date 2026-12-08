@@ -9,9 +9,9 @@
     <UFormField
       name="title"
       :description="outline.title"
-      :label="`Lezing nr. ${outline.number}`"
+      :label="outline.number ? `Lezing nr. ${outline.number}` : `Speciale lezing ${outline.date}`"
     >
-      <UInput v-model="state.title" class="w-full" />
+      <UInput v-model="state.title" required class="w-full" />
     </UFormField>
     <UFormField
       v-if="outline.updated"
@@ -20,7 +20,7 @@
       label="Bijgewerkt op"
       :description="outline.updated"
     >
-      <UInput v-model="state.updated" class="w-full" />
+      <UInput v-model="state.updated" required class="w-full" />
     </UFormField>
     <UFormField
       v-if="outline.notes || state.notes"
@@ -57,14 +57,16 @@ const jsonStore = useJsonStore();
 
 const translation = computed(() =>
   jsonStore.translations.outlines?.find(
-    (s) => s.number === props.outline.number,
+    (s) => !!s.number && s.number === props.outline.number,
+  ) ?? jsonStore.translations.outlines?.find(
+    (s) => !!s.date && s.date === props.outline.date,
   ),
 );
 
 const schema = z.object({
   notes: z.string().optional(),
-  title: z.string().optional(),
-  updated: z.string(),
+  title: z.string(),
+  updated: z.string().optional(),
 });
 
 type Schema = z.infer<typeof schema>;
@@ -84,23 +86,34 @@ const reset = () => {
 const { showSuccess } = useFlash();
 
 function onSubmit(event: FormSubmitEvent<Schema>) {
+  console.log('submit', event)
   const outlines: Outlines =
-    jsonStore.originals.outlines?.map((original) => {
+    jsonStore.originals.outlines?.map((original): Outline => {
       const translation = jsonStore.translations.outlines?.find(
-        (s) => s.number === original.number,
+        (s) => !!s.number && s.number === original.number,
+      ) ?? jsonStore.translations.outlines?.find(
+        (s) => !!s.date && s.date === original.date,
       );
-      if (original.number !== props.outline.number) {
+
+      if (!!original.number && original.number !== props.outline.number) {
         return (
           translation ?? { number: original.number, title: "", updated: "" }
         );
       }
+
+      if (!!original.date && original.date !== props.outline.date) {
+        return (
+          translation ?? { date: original.date, title: "" }
+        );
+      }
+
       return translation
         ? {
             ...translation,
             ...event.data,
             notes: event.data.notes || undefined,
-          }
-        : { ...original, ...event.data, notes: event.data.notes || undefined };
+          } as Outline
+        : { ...original, ...event.data, notes: event.data.notes || undefined } as Outline;
     }) ?? [];
 
   jsonStore.setTranslations({ outlines }, "outlines");
